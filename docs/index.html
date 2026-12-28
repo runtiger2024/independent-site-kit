@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>獨立站開站工具包｜用 AI 把自己的網路商店建起來</title>
+<meta name="description" content="不懂程式也能開店。複製一段話給你的 AI，它會一段一段帶你建商品、購物車、訂單、出貨與收款。架構取自實際營運中的電商站，只做賣東西，不含集運與多租戶平台。">
+<meta property="og:title" content="想在網路上賣東西，從哪裡開始？">
+<meta property="og:description" content="複製一段話，貼給你的 AI，它帶你上架商品、收訂單、收得到錢。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="start/site.css">
+<script defer src="start/site.js"></script>
+</head>
+<body>
+<header><strong>獨立站開站工具包</strong><nav><a href="#start">立刻開始</a><a href="#road">五段路線</a><a href="https://github.com/runtiger2024/independent-site-kit">GitHub ↗</a></nav></header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="kicker">網路商店 · 用自己的品牌賣東西 · 用 AI 建，不用會寫程式</p>
+    <h1>想開店賣東西，<br>卡在<em>不知道從哪開始</em>？</h1>
+    <p class="lead">這是一套說明書，不是一堆程式碼。它把一個賣東西的站拆成五段：骨架、會員與地址、商品與購物車、訂單與出貨、收錢上線。你的 AI 讀完它，就會一段一段帶你做，每段都告訴你「做到什麼算完成」。</p>
+  </div>
+</section>
+
+<section id="start" class="launch">
+  <h2>把這段複製給你的 AI</h2>
+  <p>貼進豆包、ChatGPT、Claude 任何一個新對話，最後補一句你的情況。不裝任何東西。</p>
+  <div id="controls" hidden>
+    <div class="options" role="group" aria-label="選擇你的情況">
+      <button class="choice" aria-pressed="true" data-mode="stock">我賣自己的貨</button>
+      <button class="choice" aria-pressed="false" data-mode="daigou">我幫客人買</button>
+      <button class="choice" aria-pressed="false" data-mode="select">我做選品轉賣</button>
+    </div>
+    <p id="question"></p>
+    <button id="copy" disabled>正在讀取說明書…</button>
+    <div role="status" id="status"></div>
+    <label hidden id="manual">長按或全選下方文字，手動複製<textarea readonly rows="5"></textarea></label>
+  </div>
+  <p class="alt">文字太長？<a href="start/lite.txt">下載純文字檔</a>當附件傳給 AI，說「照這份帶我開站」。</p>
+</section>
+
+<section class="example">
+  <p class="kicker">它會怎麼回你</p>
+  <h2>不是丟目錄樹，是先問對問題</h2>
+  <blockquote>「你的商品有沒有分顏色或尺寸？有的話規格要獨立一張表，價格與庫存掛在規格上，這會影響購物車怎麼存。先確認這個再開工。」</blockquote>
+  <p>問完才動手。第一段只要求你做一件事：把空站跑起來，打開網址看到你的站名。</p>
+</section>
+
+<section id="road" class="road">
+  <h2>五段，照順序做</h2>
+  <table>
+    <thead><tr><th>順序</th><th>做什麼</th><th>做完的標準</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>開骨架</td><td>打開網址看到你的站名</td></tr>
+      <tr><td>2</td><td>會員與收件地址</td><td>新客人註冊後填得了宅配與超商取貨地址</td></tr>
+      <tr><td>3</td><td>商品與購物車</td><td>加車到結帳，金額跟你手算一樣</td></tr>
+      <tr><td>4</td><td>訂單與出貨</td><td>付款後你在後台看到單、填得出物流單號</td></tr>
+      <tr><td>5</td><td>收錢與上線</td><td>真刷一筆，你在後台看到那筆錢和那張單</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="rules">
+  <h2>三條它不會讓步的規矩</h2>
+  <ul>
+    <li><b>數字不猜。</b>售價、成本、運費、免運門檻、稅率，全部要你給。它幫你填一個「看起來合理」的，你就會賣錯價。</li>
+    <li><b>成本不外洩。</b>商品的成本與貨源連結只存在後台，客人看到的永遠是售價。</li>
+    <li><b>沒刷過不算上線。</b>部署成功不等於收得到錢，只有一筆真實付款走完、貨也寄出去，才算上線。</li>
+    <li><b>只做賣東西。</b>不做集運轉運（包裹、運單、併櫃計費），也不做「讓很多人來開子站」的平台。先把你自己這個站跑起來、收到錢。</li>
+  </ul>
+</section>
+
+<section class="install" id="install">
+  <h2>想裝在電腦裡</h2>
+  <p>用 Claude Code、Codex 這類工具的人，把 <code>skills/</code> 底下五個資料夾放進技能目錄（要同級），然後說「用開站工具包，先幫我開骨架」。下載位置：<a href="https://github.com/runtiger2024/independent-site-kit">GitHub 倉庫</a>。</p>
+  <pre><code>skills/
+├─ site-kit/     總控台
+├─ kit-open/     開骨架
+├─ kit-member/   會員與地址
+├─ kit-shop/     商品與購物車
+├─ kit-order/    訂單與出貨
+└─ kit-launch/   金流與上線</code></pre>
+</section>
+</main>
+
+<footer>獨立站開站工具包 · 一個賣家一個站（非多租戶平台）· MIT 授權 · 品牌、素材、數字全為佔位值</footer>
+</body>
+</html>
