@@ -1,0 +1,34 @@
+name: sync-views
+
+# skills/ 是真源，bot-prompt/完整版.md 與 docs/start/lite.txt 由腳本生成。
+# 有人直接改了 skills/ 卻忘記重跑腳本時，這支會自動補上，避免線上版本落後。
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: 生成產物
+        run: python scripts/build_views.py
+      - name: 有差異就提交
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bot-prompt/完整版.md docs/start/lite.txt
+          if git diff --cached --quiet; then
+            echo "產物已是最新"
+          else
+            git commit -m "chore: 由 skills/ 重新生成 完整版與 lite.txt"
+            git push
+          fi
