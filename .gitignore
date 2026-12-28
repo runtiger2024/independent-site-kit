@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+node_modules/
+dist/
+# 品牌禁字清單只留在本機，不進 Git
+.brand-deny.txt
